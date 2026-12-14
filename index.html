@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DASHBOARD DELIVERY TRIAL PEMPROV</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f3f6fa;
+            color: #0f172a;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Smooth transitions for progress bars and charts */
+        .progress-transition {
+            transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .donut-segment {
+            transition: stroke-dasharray 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Compact card styling matching reference */
+        .dash-card {
+            background-color: #ffffff;
+            border: 1px solid #e5eaf2;
+            border-radius: 14px;
+            box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.03);
+        }
+    </style>
+</head>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col justify-between antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Main Single-Screen Container -->
+    <div class="w-full max-w-[1440px] mx-auto px-3.5 sm:px-5 lg:px-6 py-2 sm:py-2.5 lg:h-full flex flex-col justify-between gap-2 sm:gap-2.5">
+
+        <!-- 1. COMPACT TOP HEADER BAR -->
+        <header class="dash-card px-4 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 shrink-0">
+            <!-- Left: Icon + Title & Subtitle -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#2563eb] p-1 flex items-center justify-center shadow-2xs shrink-0" title="Lambang Provinsi Nusa Tenggara Timur">
+                    <!-- Lambang Provinsi Nusa Tenggara Timur (NTT) -->
+                    <svg class="w-full h-full drop-shadow-2xs" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <clipPath id="ntt-shield-clip">
+                                <path d="M58 14 H142 C144 36 164 46 184 46 L172 138 C166 172 136 190 100 206 C64 190 34 172 28 138 L16 46 C36 46 56 36 58 14 Z"/>
+                            </clipPath>
+                        </defs>
+                        <!-- Outer White & Black Shield Border -->
+                        <path d="M55 10 H145 C147 33 168 43 189 43 L176 140 C170 176 138 195 100 212 C62 195 30 176 24 140 L11 43 C32 43 53 33 55 10 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+                        <!-- Clipped Shield Interior -->
+                        <g clip-path="url(#ntt-shield-clip)">
+                            <!-- Top-Right Red Field -->
+                            <rect x="0" y="0" width="200" height="220" fill="#dc2626"/>
+                            <!-- Bottom-Left Yellow Field (Diagonal split) -->
+                            <polygon points="10,48 182,146 160,215 10,215" fill="#facc15"/>
+                            <!-- Diagonal Spear (Tombak) -->
+                            <line x1="22" y1="54" x2="174" y2="142" stroke="#92400e" stroke-width="5" stroke-linecap="round"/>
+                            <polygon points="15,50 32,53 26,64" fill="#d97706" stroke="#451a03" stroke-width="1.2"/>
+                            <!-- Gold 5-Pointed Star -->
+                            <polygon points="100,21 103.5,31 114,31 105.5,37 108.5,47 100,41 91.5,47 94.5,37 86,31 96.5,31" fill="#facc15" stroke="#0f172a" stroke-width="1.4"/>
+                            <!-- White Banner Ribbon -->
+                            <path d="M44 63 Q100 48 156 63 L152 75 Q100 60 48 75 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                            <text x="100" y="66" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-weight="800" font-size="8.2" letter-spacing="0.3">NUSA TENGGARA TIMUR</text>
+                            <!-- Komodo Dragon Silhouette / Emblem -->
+                            <path d="M84 82 C92 76 105 78 110 85 C115 92 122 100 132 107 L142 115 L136 121 L126 116 L124 126 L116 125 L115 114 C105 112 95 112 86 116 L76 123 L70 118 L79 109 C72 106 66 99 67 90 C68 83 74 82 79 88 C75 91 75 97 82 99 C87 96 86 89 84 82 Z" fill="#fb923c" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M108 83 L118 81" stroke="#dc2626" stroke-width="1.5" stroke-linecap="round"/>
+                            <!-- Banyan Tree (Pohon Beringin) -->
+                            <path d="M100 132 C90 132 85 139 88 145 C92 145 95 144 97 144 L97 154 L92 158 L108 158 L103 154 L103 144 C105 144 108 145 112 145 C115 139 110 132 100 132 Z" fill="#0f172a"/>
+                            <!-- Padi (Left Golden Stalk) -->
+                            <path d="M112 174 C76 156 50 124 44 76" stroke="#ca8a04" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <path d="M46 88 L39 82 M49 100 L41 94 M54 112 L45 107 M61 124 L51 120 M70 136 L60 133 M80 147 L70 145 M92 158 L82 157" stroke="#ca8a04" stroke-width="2.4" stroke-linecap="round"/>
+                            <!-- Kapas (Right Green & White Stalk) -->
+                            <path d="M88 174 C124 156 150 124 156 84" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <circle cx="155" cy="90" r="3.2" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+                            <circle cx="151" cy="102" r="3.2" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+                            <circle cx="145" cy="114" r="3.2" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+                            <circle cx="137" cy="126" r="3.2" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+                            <circle cx="127" cy="138" r="3.2" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+                            <circle cx="115" cy="149" r="3.2" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+                            <!-- Year 1958 -->
+                            <text x="100" y="191" text-anchor="middle" fill="#0f172a" font-family="Arial, sans-serif" font-weight="900" font-size="14">1958</text>
+                        </g>
+                        <!-- Inner Shield Stroke -->
+                        <path d="M58 14 H142 C144 36 164 46 184 46 L172 138 C166 172 136 190 100 206 C64 190 34 172 28 138 L16 46 C36 46 56 36 58 14 Z" stroke="#0f172a" stroke-width="1.8" fill="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="text-sm sm:text-base lg:text-[17px] font-extrabold tracking-tight text-slate-900 uppercase leading-tight">
+                            DASHBOARD DELIVERY PROJECT TRIAL PEMPROV 2026
+                        </h1>
+                        <span id="kl-header-badge" class="hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                            <span id="kl-header-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                            <span id="kl-header-status-text">Menghubungkan ke Google Sheet...</span>
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-medium">
+                        Monitoring Project Pemprov 2026 (Sumber: Kolom K &amp; L)
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right: Compact Action Buttons + Countdown Pill -->
+            <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                <button onclick="syncFromGoogleSheet(true)" id="btn-sync-sheet" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50/90 hover:bg-emerald-100 border border-emerald-200/90 transition cursor-pointer" title="Tarik data terbaru langsung dari Google Spreadsheet">
+                    <i data-lucide="refresh-cw" id="icon-sync-sheet" class="w-3.5 h-3.5 text-emerald-600"></i>
+                    <span>Sync Sheet</span>
+                </button>
+
+                <button onclick="openDataModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200/90 transition cursor-pointer" title="Lihat & filter seluruh 26 site Kolom K & L">
+                    <i data-lucide="table-2" class="w-3.5 h-3.5 text-[#2563eb]"></i>
+                    <span>Detail 26 Site</span>
+                </button>
+
+                <button onclick="cycleSimulationPreset()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50/80 hover:bg-blue-100 border border-blue-200/80 transition cursor-pointer" title="Simulasi perubahan status Kolom K & L">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[#2563eb]"></i>
+                    <span>Simulasi Update</span>
+                </button>
+
+                <!-- Countdown Pill (#fef9e7 with border #f5e6a3) -->
+                <button onclick="openDateModal()" class="group text-left bg-[#fef9e7] hover:bg-[#fef3c7] border border-[#f5e6a3] rounded-xl px-2.5 py-1 flex items-center gap-2 transition cursor-pointer" title="Klik untuk ubah tanggal target finish">
+                    <div class="w-6 h-6 rounded-full bg-amber-100 border border-amber-300/70 flex items-center justify-center text-amber-600 shrink-0">
+                        <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1">
+                            <span id="target-date-label" class="text-[9px] font-bold tracking-wider text-amber-800 uppercase">
+                                TARGET FINISH: 31 DES 2026
+                            </span>
+                            <i data-lucide="pencil" class="w-2.5 h-2.5 text-amber-600 opacity-60 group-hover:opacity-100 transition"></i>
+                        </div>
+                        <div id="countdown-display" class="text-[11px] font-extrabold text-amber-900 tabular-nums leading-tight">
+                            20 Hari 06 Jam 21 Mnt 00 Detik
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <!-- 1B. 5 KOTAK KPI SUMMARY CARD (SUMBER DATA: KOLOM K - STATUS ORDER) -->
+        <section aria-label="Ringkasan Status Kolom K" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 shrink-0">
+            <!-- Card 1: Total Order -->
+            <div class="dash-card px-3 py-2 flex flex-col justify-between hover:border-blue-200 transition">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-slate-600">Total Order</span>
+                    <span class="w-5 h-5 rounded-lg bg-blue-50 text-[#2563eb] flex items-center justify-center shrink-0">
+                        <i data-lucide="list-checks" class="w-3 h-3"></i>
+                    </span>
+                </div>
+                <div id="kpi-k-total" class="text-2xl sm:text-[26px] font-extrabold text-slate-900 tracking-tight leading-none my-0.5 tabular-nums">
+                    26
+                </div>
+                <div class="text-[9.5px] font-medium text-slate-400 leading-tight">
+                    Total WO Terdaftar (Kolom K)
+                </div>
+            </div>
+
+            <!-- Card 2: Belum Input -->
+            <div class="dash-card px-3 py-2 flex flex-col justify-between hover:border-sky-200 transition">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-slate-600">Belum Input</span>
+                    <span class="w-5 h-5 rounded-lg bg-sky-50 text-[#0284c7] flex items-center justify-center shrink-0">
+                        <i data-lucide="file-plus-2" class="w-3 h-3"></i>
+                    </span>
+                </div>
+                <div id="kpi-k-belum" class="text-2xl sm:text-[26px] font-extrabold text-[#0284c7] tracking-tight leading-none mt-1 tabular-nums">
+                    26
+                </div>
+            </div>
+
+            <!-- Card 3: In Progress -->
+            <div class="dash-card px-3 py-2 flex flex-col justify-between hover:border-indigo-200 transition">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-slate-600">In Progress</span>
+                    <span class="w-5 h-5 rounded-lg bg-indigo-50 text-[#7c3aed] flex items-center justify-center shrink-0">
+                        <i data-lucide="settings" class="w-3 h-3"></i>
+                    </span>
+                </div>
+                <div id="kpi-k-progress" class="text-2xl sm:text-[26px] font-extrabold text-[#7c3aed] tracking-tight leading-none mt-1 tabular-nums">
+                    0
+                </div>
+            </div>
+
+            <!-- Card 4: Complete -->
+            <div class="dash-card px-3 py-2 flex flex-col justify-between border-emerald-200/80 bg-gradient-to-br from-white to-emerald-50/30 hover:border-emerald-300 transition">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-slate-700">Complete</span>
+                    <span class="w-5 h-5 rounded-lg bg-emerald-100/80 text-[#059669] flex items-center justify-center shrink-0">
+                        <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                    </span>
+                </div>
+                <div id="kpi-k-complete" class="text-2xl sm:text-[26px] font-extrabold text-[#059669] tracking-tight leading-none mt-1 tabular-nums">
+                    0
+                </div>
+            </div>
+
+            <!-- Card 5: Persentase Achievement -->
+            <div class="col-span-2 sm:col-span-1 dash-card px-3 py-2 flex flex-col justify-between border-amber-200/80 bg-gradient-to-br from-white to-amber-50/30 hover:border-amber-300 transition">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-slate-700">Persentase Achievement</span>
+                    <span class="w-5 h-5 rounded-lg bg-amber-100/80 text-[#d97706] flex items-center justify-center shrink-0">
+                        <i data-lucide="trophy" class="w-3 h-3"></i>
+                    </span>
+                </div>
+                <div id="kpi-k-achievement" class="text-2xl sm:text-[26px] font-extrabold text-[#d97706] tracking-tight leading-none mt-1 tabular-nums">
+                    0.0%
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. COMPACT MAIN PROJECT METRIC CARD -->
+        <section class="dash-card px-4 py-2 shrink-0">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#eff6ff] border border-blue-100 text-[#1d4ed8] text-[10px] font-bold tracking-wide uppercase">
+                        <span>★</span>
+                        <span>MAIN PROJECT METRIC</span>
+                    </span>
+                    <h2 class="text-xs sm:text-sm font-extrabold tracking-tight text-slate-900 uppercase leading-none">
+                        STATUS DELIVERY PROJECT
+                    </h2>
+                </div>
+
+                <!-- Total Target Site Box -->
+                <div class="bg-[#f8fafc] border border-[#e5eaf2] rounded-xl px-2.5 py-0.5 flex items-baseline gap-1.5 self-start sm:self-auto">
+                    <span class="text-[9.5px] font-bold tracking-wider text-slate-400 uppercase">
+                        TOTAL TARGET SITE:
+                    </span>
+                    <span id="total-target-count" class="text-sm sm:text-base font-extrabold text-slate-900 leading-none">26</span>
+                    <span class="text-[10.5px] font-semibold text-slate-500">Site</span>
+                </div>
+            </div>
+
+            <!-- Inner Race Progress Container -->
+            <div class="bg-[#f8fafc] border border-[#e5eaf2] rounded-xl px-3 sm:px-3.5 py-1.5">
+                <!-- Labels above bar -->
+                <div class="flex items-center justify-between text-[10px] font-bold mb-1">
+                    <span class="text-slate-500">START (0%)</span>
+                    <span id="main-progress-label" class="text-[#1d4ed8]">PROGRESS: 0.0% (DONE)</span>
+                    <span class="text-[#059669]">FINISH LINE (100%)</span>
+                </div>
+
+                <!-- Progress Track -->
+                <div class="relative w-full h-5 bg-[#e2e8f0]/80 rounded-full p-0.5 flex items-center">
+                    <!-- Filled Gradient Bar -->
+                    <div id="main-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#2563eb] via-[#0284c7] to-[#06b6d4] progress-transition" style="width: 0%;"></div>
+
+                    <!-- Runner Icon Circle positioned at progress tip -->
+                    <div id="main-runner-badge" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#2563eb] border-2 border-white shadow-sm flex items-center justify-center text-white progress-transition z-10" style="left: 12px;">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+                            <circle cx="13.5" cy="5.5" r="2.2"/>
+                            <path d="M9.8 8.9L7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Finish Flag Badge at right end -->
+                    <div class="ml-auto mr-1 px-2 py-0.5 rounded-md bg-[#fef3c7] border border-[#f5e6a3] text-[#92400e] text-[9px] font-extrabold tracking-wider flex items-center gap-1 shrink-0">
+                        <span>FINISH</span>
+                        <span>⚑</span>
+                    </div>
+                </div>
+
+                <!-- Subtext below bar -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[10.5px] font-medium text-slate-600 mt-1">
+                    <div>
+                        Perolehan: <span id="main-done-text" class="font-bold text-emerald-600">0</span> of <span id="main-total-text" class="font-bold text-slate-900">26</span> Site Target (DONE)
+                    </div>
+                    <div>
+                        Sisa OGP: <span id="main-ogp-text" class="font-bold text-amber-500">26</span> Site
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BALANCED 2-COLUMN BOTTOM ROW (SINGLE-SCREEN FIT) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 lg:flex-1 lg:min-h-0 items-stretch">
+
+            <!-- LEFT COLUMN (4 cols): PERSENTASE COMPLETION + CONCERN -->
+            <div class="lg:col-span-4 flex flex-col gap-2 lg:min-h-0">
+
+                <!-- 3a. PERSENTASE COMPLETION CARD -->
+                <section class="dash-card px-4 py-2 flex-1 flex flex-col justify-between min-h-0">
+                    <div class="text-center">
+                        <h3 class="text-xs sm:text-[13px] font-extrabold text-slate-900 uppercase tracking-tight leading-tight">
+                            PERSENTASE COMPLETION
+                        </h3>
+                        <p class="text-[10px] text-slate-500 font-medium">
+                            Rasio ketercapaian target project
+                        </p>
+                    </div>
+
+                    <!-- Donut Chart Container -->
+                    <div class="relative w-28 h-28 sm:w-32 sm:h-32 mx-auto my-0.5 flex items-center justify-center shrink-0">
+                        <svg class="w-full h-full -rotate-90" viewBox="0 0 120 120">
+                            <!-- OGP Ring (#f59e0b) -->
+                            <circle
+                                cx="60"
+                                cy="60"
+                                r="43"
+                                fill="transparent"
+                                stroke="#f59e0b"
+                                stroke-width="17"
+                            />
+                            <!-- DONE Arc (#10b981) -->
+                            <circle
+                                id="donut-done-arc"
+                                class="donut-segment"
+                                cx="60"
+                                cy="60"
+                                r="43"
+                                fill="transparent"
+                                stroke="#10b981"
+                                stroke-width="17"
+                                stroke-dasharray="0 270.18"
+                                stroke-linecap="butt"
+                            />
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                            <span id="donut-center-pct" class="text-sm sm:text-base font-extrabold text-slate-800 leading-none">0.0%</span>
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">DONE</span>
+                        </div>
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="pt-1 border-t border-slate-100 space-y-0.5 px-1">
+                        <div class="flex items-center justify-between text-[10.5px] font-bold">
+                            <div class="flex items-center gap-2 text-slate-700">
+                                <span class="w-2.5 h-2.5 rounded-xs bg-[#10b981] inline-block"></span>
+                                <span>DONE</span>
+                            </div>
+                            <span id="legend-done-count" class="text-[#10b981] font-extrabold">(0)</span>
+                        </div>
+                        <div class="flex items-center justify-between text-[10.5px] font-bold">
+                            <div class="flex items-center gap-2 text-slate-700">
+                                <span class="w-2.5 h-2.5 rounded-xs bg-[#f59e0b] inline-block"></span>
+                                <span>OGP</span>
+                            </div>
+                            <span id="legend-ogp-count" class="text-[#f59e0b] font-extrabold">(26)</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3b. CONCERN CARD (#fff5f5 with border #fecaca) -->
+                <section class="bg-[#fff5f5] border border-[#fecaca] rounded-[14px] px-3.5 py-2 shrink-0">
+                    <div class="flex items-center justify-between mb-1">
+                        <div class="flex items-center gap-1.5 text-[#b91c1c]">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2L1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                            </svg>
+                            <h3 class="text-[10.5px] font-extrabold uppercase tracking-wide">
+                                CONCERN :
+                            </h3>
+                        </div>
+                        <button onclick="openConcernModal()" class="text-[9.5px] font-bold text-[#b91c1c] hover:text-red-900 bg-red-100/80 hover:bg-red-200/80 px-2 py-0.5 rounded-md transition cursor-pointer">
+                            Edit
+                        </button>
+                    </div>
+
+                    <ol id="concern-list" class="space-y-0.5 text-[10px] font-medium text-[#991b1b] leading-snug">
+                        <li>1. Kolom K (Status Order): 26 site masih Belum Input.</li>
+                        <li>2. Kolom L (Status Lapangan): 26 site masih Proses PT1.</li>
+                        <li>3. R. Wakil Gubernur disamakan Astinet &amp; cek BW BKD 100 Mbps.</li>
+                    </ol>
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN (8 cols): CONNECTIVITY (3 SERVICE TRACKERS) + 5 KPI CARDS STATUS LAPANGAN (KOLOM L) -->
+            <div class="lg:col-span-8 flex flex-col min-h-0">
+                <section class="dash-card px-4 py-2.5 flex-1 flex flex-col justify-between gap-2 min-h-0">
+                    <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 shrink-0">
+                        <div class="flex items-baseline gap-2">
+                            <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 uppercase">
+                                CONNECTIVITY
+                            </h2>
+                        </div>
+                        <a href="https://docs.google.com/spreadsheets/d/1i8mVT7MPkX6VCqYZqa5U-CezKI7vMluABlYbv9An9ig/edit?gid=1409782354#gid=1409782354" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10.5px] font-semibold text-[#2563eb] hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-2.5 py-1 rounded-lg transition shrink-0">
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                            <span>Spreadsheet</span>
+                        </a>
+                    </div>
+
+                    <!-- 3 Service Progress Bars Mapped from 26 Sites (4 + 10 + 12) -->
+                    <div class="grid grid-cols-1 gap-1 shrink-0">
+
+                        <!-- 1. ASTINET REGULER (4 Site) -->
+                        <div class="bg-[#f8fafc]/70 hover:bg-[#f8fafc] border border-slate-100 rounded-lg px-2.5 py-1 transition">
+                            <div class="flex items-center justify-between text-[10px] font-extrabold text-slate-900 uppercase leading-tight">
+                                <span>STATUS DELIVERY ASTINET REGULER (50 &amp; 100 MBPS)</span>
+                                <span id="svc-reg-label" class="text-[#10b981] font-bold">0.0% (DONE)</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden flex my-0.5">
+                                <div id="svc-reg-done-bar" class="h-full bg-[#10b981] progress-transition" style="width: 0%;"></div>
+                                <div id="svc-reg-pt1-bar" class="h-full bg-emerald-200/70 progress-transition" style="width: 100%;"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[9px] font-medium text-slate-500 leading-none">
+                                <span>Perolehan: <strong id="svc-reg-done" class="text-emerald-600">0</strong> of <strong id="svc-reg-total">4</strong> Site Target</span>
+                                <span>0% — 100%</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. ASTINET LITE (10 Site) -->
+                        <div class="bg-[#f8fafc]/70 hover:bg-[#f8fafc] border border-slate-100 rounded-lg px-2.5 py-1 transition">
+                            <div class="flex items-center justify-between text-[10px] font-extrabold text-slate-900 uppercase leading-tight">
+                                <span>STATUS DELIVERY ASTINET LITE (50 &amp; 100 MBPS)</span>
+                                <span id="svc-lite-label" class="text-[#06b6d4] font-bold">0.0% (DONE)</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden flex my-0.5">
+                                <div id="svc-lite-done-bar" class="h-full bg-[#06b6d4] progress-transition" style="width: 0%;"></div>
+                                <div id="svc-lite-pt1-bar" class="h-full bg-cyan-200/70 progress-transition" style="width: 100%;"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[9px] font-medium text-slate-500 leading-none">
+                                <span>Perolehan: <strong id="svc-lite-done" class="text-cyan-600">0</strong> of <strong id="svc-lite-total">10</strong> Site Target</span>
+                                <span>0% — 100%</span>
+                            </div>
+                        </div>
+
+                        <!-- 3. WMS (12 Site) -->
+                        <div class="bg-[#f8fafc]/70 hover:bg-[#f8fafc] border border-slate-100 rounded-lg px-2.5 py-1 transition">
+                            <div class="flex items-center justify-between text-[10px] font-extrabold text-slate-900 uppercase leading-tight">
+                                <span>STATUS DELIVERY WMS (30 MBPS)</span>
+                                <span id="svc-wms-label" class="text-[#2563eb] font-bold">0.0% (DONE)</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-200/80 rounded-full overflow-hidden flex my-0.5">
+                                <div id="svc-wms-done-bar" class="h-full bg-[#2563eb] progress-transition" style="width: 0%;"></div>
+                                <div id="svc-wms-pt1-bar" class="h-full bg-blue-200/70 progress-transition" style="width: 100%;"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[9px] font-medium text-slate-500 leading-none">
+                                <span>Perolehan: <strong id="svc-wms-done" class="text-blue-600">0</strong> of <strong id="svc-wms-total">12</strong> Site Target</span>
+                                <span>0% — 100%</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- 4. 5 KOTAK STATUS LAPANGAN (KOLOM L) - MODEL KPI CARDS -->
+                    <div class="pt-1 border-t border-slate-100 flex flex-col justify-end shrink-0">
+                        <div class="flex items-center justify-between mb-1">
+                            <div class="flex items-center gap-1.5">
+                                <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-amber-600"></i>
+                                <h3 class="text-[10.5px] font-extrabold text-slate-800 uppercase tracking-wide">
+                                    Status Lapangan (Kolom L)
+                                </h3>
+                            </div>
+                            <button onclick="openDataModal()" class="text-[10px] font-bold text-[#2563eb] hover:underline cursor-pointer">
+                                Lihat Semua 26 Site →
+                            </button>
+                        </div>
+
+                        <div aria-label="Ringkasan Status Lapangan Kolom L" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                            <!-- Box 1: Total Site -->
+                            <div class="bg-white border border-[#e5eaf2] rounded-xl px-2.5 py-1.5 flex flex-col justify-between hover:border-blue-200 transition">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[10px] font-bold text-slate-600">Total Site</span>
+                                    <span class="w-5 h-5 rounded-md bg-blue-50 text-[#2563eb] flex items-center justify-center shrink-0">
+                                        <i data-lucide="map-pin" class="w-3 h-3"></i>
+                                    </span>
+                                </div>
+                                <div id="kpi-l-total" class="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none mt-1 tabular-nums">
+                                    26
+                                </div>
+                            </div>
+
+                            <!-- Box 2: Done PT1 -->
+                            <div class="bg-gradient-to-br from-white to-emerald-50/30 border border-emerald-200/80 rounded-xl px-2.5 py-1.5 flex flex-col justify-between hover:border-emerald-300 transition">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[10px] font-bold text-slate-700">Done PT1</span>
+                                    <span class="w-5 h-5 rounded-md bg-emerald-100/80 text-[#059669] flex items-center justify-center shrink-0">
+                                        <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                                    </span>
+                                </div>
+                                <div id="kpi-l-done-pt1" class="text-base sm:text-lg font-extrabold text-[#059669] tracking-tight leading-none mt-1 tabular-nums">
+                                    0
+                                </div>
+                            </div>
+
+                            <!-- Box 3: Proses PT1 -->
+                            <div class="bg-white border border-[#e5eaf2] rounded-xl px-2.5 py-1.5 flex flex-col justify-between hover:border-amber-200 transition">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[10px] font-bold text-slate-600">Proses PT1</span>
+                                    <span class="w-5 h-5 rounded-md bg-amber-50 text-[#d97706] flex items-center justify-center shrink-0">
+                                        <i data-lucide="loader" class="w-3 h-3"></i>
+                                    </span>
+                                </div>
+                                <div id="kpi-l-proses-pt1" class="text-base sm:text-lg font-extrabold text-[#d97706] tracking-tight leading-none mt-1 tabular-nums">
+                                    26
+                                </div>
+                            </div>
+
+                            <!-- Box 4: Proses JT -->
+                            <div class="bg-white border border-[#e5eaf2] rounded-xl px-2.5 py-1.5 flex flex-col justify-between hover:border-purple-200 transition">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[10px] font-bold text-slate-600">Proses JT</span>
+                                    <span class="w-5 h-5 rounded-md bg-purple-50 text-[#7c3aed] flex items-center justify-center shrink-0">
+                                        <i data-lucide="git-branch" class="w-3 h-3"></i>
+                                    </span>
+                                </div>
+                                <div id="kpi-l-proses-jt" class="text-base sm:text-lg font-extrabold text-[#7c3aed] tracking-tight leading-none mt-1 tabular-nums">
+                                    0
+                                </div>
+                            </div>
+
+                            <!-- Box 5: Persentase Done PT1 -->
+                            <div class="col-span-2 sm:col-span-1 bg-gradient-to-br from-white to-blue-50/30 border border-blue-200/80 rounded-xl px-2.5 py-1.5 flex flex-col justify-between hover:border-blue-300 transition">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[10px] font-bold text-slate-700 truncate">Persentase Done PT1</span>
+                                    <span class="w-5 h-5 rounded-md bg-blue-100/80 text-[#2563eb] flex items-center justify-center shrink-0">
+                                        <i data-lucide="percent" class="w-3 h-3"></i>
+                                    </span>
+                                </div>
+                                <div id="kpi-l-pct" class="text-base sm:text-lg font-extrabold text-[#2563eb] tracking-tight leading-none mt-1 tabular-nums">
+                                    0.0%
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: DATA KOLOM K & L (26 SITE) + FILTER & EDIT LANGSUNG          -->
+    <!-- ===================================================================== -->
+    <div id="data-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-6xl max-h-[90vh] flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+                            Data Sheet "Report" — TRIAL PEMPROV (26 Titik)
+                        </h3>
+                        <span class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-blue-100 text-blue-700">Live Sync</span>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Ubah status <strong>Kolom K (Status Order)</strong> atau <strong>Kolom L (Status Lapangan)</strong> untuk melihat perubahan grafik dashboard secara langsung.
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-auto">
+                    <button onclick="resetToSpreadsheetDefault()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span>Reset Data Asli</span>
+                    </button>
+                    <button onclick="closeDataModal()" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter & Quick Bulk Actions -->
+            <div class="px-5 py-3 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-site-input" oninput="renderTable()" placeholder="Cari OPD, lokasi, atau layanan..." class="pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 w-48 sm:w-56">
+                    </div>
+                    <select id="filter-service-select" onchange="renderTable()" class="px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg bg-white focus:outline-none focus:border-blue-500 font-medium text-slate-700">
+                        <option value="ALL">Semua Layanan (26)</option>
+                        <option value="Astinet Reguler">Astinet Reguler (4)</option>
+                        <option value="Astinet Lite">Astinet Lite (10)</option>
+                        <option value="WMS">WMS (12)</option>
+                    </select>
+                    <select id="filter-colk-select" onchange="renderTable()" class="px-2.5 py-1.5 text-xs border border-blue-200 rounded-lg bg-blue-50/40 focus:outline-none focus:border-blue-500 font-medium text-blue-900">
+                        <option value="ALL">Kolom K: Semua</option>
+                        <option value="Belum Input">Kolom K: Belum Input</option>
+                        <option value="In Progress">Kolom K: In Progress</option>
+                        <option value="Complete">Kolom K: Complete</option>
+                    </select>
+                    <select id="filter-coll-select" onchange="renderTable()" class="px-2.5 py-1.5 text-xs border border-amber-200 rounded-lg bg-amber-50/40 focus:outline-none focus:border-amber-500 font-medium text-amber-900">
+                        <option value="ALL">Kolom L: Semua</option>
+                        <option value="Done PT1">Kolom L: Done PT1</option>
+                        <option value="Proses PT1">Kolom L: Proses PT1</option>
+                        <option value="Proses JT">Kolom L: Proses JT</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs">
+                    <button onclick="cycleSimulationPreset()" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold border border-emerald-200 transition cursor-pointer">
+                        Siklus Simulasi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table Body -->
+            <div class="overflow-auto flex-1">
+                <table class="w-full text-left border-collapse">
+                    <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                        <tr>
+                            <th class="py-3 px-4 w-10 text-center">No</th>
+                            <th class="py-3 px-4">OPD / Instansi</th>
+                            <th class="py-3 px-4">Lokasi / Ruangan</th>
+                            <th class="py-3 px-4">Produk &amp; BW</th>
+                            <th class="py-3 px-4 bg-blue-50/50 text-blue-800">Kolom K (Status Order)</th>
+                            <th class="py-3 px-4 bg-amber-50/50 text-amber-800">Kolom L (Status Lapangan)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sites-table-body" class="divide-y divide-slate-100 text-xs text-slate-700">
+                        <!-- Populated via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-xs text-slate-500">
+                <span>Sumber: Spreadsheet <strong>TRIAL PEMPROV</strong> • Sheet <strong>Report</strong></span>
+                <button onclick="closeDataModal()" class="px-4 py-1.5 rounded-lg bg-[#2563eb] hover:bg-blue-700 text-white font-semibold transition cursor-pointer">
+                    Selesai &amp; Terapkan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: EDIT TARGET FINISH DATE                                      -->
+    <!-- ===================================================================== -->
+    <div id="date-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-md p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900">Atur Target Finish Project</h3>
+                <button onclick="closeDateModal()" class="text-slate-400 hover:text-slate-700 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal &amp; Waktu Target Finish</label>
+                    <input type="datetime-local" id="target-date-input" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-blue-500">
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeDateModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+                <button onclick="saveTargetDate()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#2563eb] hover:bg-blue-700 text-white cursor-pointer">Simpan Target</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: EDIT CONCERN LIST                                            -->
+    <!-- ===================================================================== -->
+    <div id="concern-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900">Edit Daftar Concern</h3>
+                <button onclick="closeConcernModal()" class="text-slate-400 hover:text-slate-700 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-500">Masukkan satu poin concern per baris (nomor urut akan ditambahkan otomatis).</p>
+            <textarea id="concern-textarea" rows="5" class="w-full p-3 text-xs border border-slate-300 rounded-xl focus:outline-none focus:border-red-400 leading-relaxed"></textarea>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeConcernModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Batal</button>
+                <button onclick="saveConcerns()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#b91c1c] hover:bg-red-800 text-white cursor-pointer">Simpan Concern</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC & DATA                                               -->
+    <!-- ===================================================================== -->
+    <script>
+        // Exact 26 Sites Data from Google Sheet "TRIAL PEMPROV" -> Tab "Report" (Columns K & L)
+        const INITIAL_SITES = [
+            { id: 1,  opd: "Badan Keuangan", lokasi: "Bidang Anggaran", produk: "Astinet Reguler", bw: "50 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 2,  opd: "Badan Keuangan", lokasi: "Bidang Perbendaharaan", produk: "WMS", bw: "30 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 3,  opd: "Badan Keuangan", lokasi: "Bidang Akuntansi dan Pelaporan", produk: "WMS", bw: "30 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 4,  opd: "Badan Keuangan", lokasi: "Ruang Sekretariat", produk: "WMS", bw: "30 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 5,  opd: "Badan Keuangan", lokasi: "Badan Keuangan", produk: "Astinet Reguler", bw: "50 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 6,  opd: "Biro Umum", lokasi: "Ruang Kerja Gubernur", produk: "Astinet Lite", bw: "50 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 7,  opd: "Biro Umum", lokasi: "Ruang Tata Usaha Gubernur", produk: "WMS", bw: "30 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 8,  opd: "Biro Umum", lokasi: "Ruang Wakil Gubernur", produk: "Astinet Lite", bw: "50 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 9,  opd: "Biro Umum", lokasi: "Ruang Tata Usaha Wakil Gubernur", produk: "WMS", bw: "30 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 10, opd: "Biro Umum", lokasi: "Ruang Sekda", produk: "Astinet Lite", bw: "50 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 11, opd: "Biro Umum", lokasi: "Ruang Tata Usaha Sekda + ruang rapat", produk: "Astinet Lite", bw: "50 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 12, opd: "Tata Usaha", lokasi: "Biro Administrasi Pimpinan", produk: "Astinet Lite", bw: "100 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 13, opd: "Tata Usaha", lokasi: "Biro Hukum", produk: "Astinet Lite", bw: "100 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 14, opd: "Tata Usaha", lokasi: "Biro Organisasi", produk: "Astinet Lite", bw: "100 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 15, opd: "Tata Usaha", lokasi: "Biro PBJ", produk: "Astinet Lite", bw: "50 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 16, opd: "Tata Usaha", lokasi: "Biro Ekonomi dan Kerjasama SETDA", produk: "Astinet Lite", bw: "100 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 17, opd: "Tata Usaha", lokasi: "Biro Tata Pemerintahan", produk: "Astinet Lite", bw: "100 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 18, opd: "Bappeda", lokasi: "Ruang Server", produk: "Astinet Lite", bw: "100 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 19, opd: "Bappeda", lokasi: "Ruang Sekretariat", produk: "WMS", bw: "30 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 20, opd: "Badan Kepegawaian Daerah", lokasi: "Ruang Server", produk: "Astinet Reguler", bw: "100 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 21, opd: "Badan Kepegawaian Daerah", lokasi: "Ruang Sekretariat", produk: "WMS", bw: "30 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 22, opd: "Diskominfo", lokasi: "Ruang Server", produk: "Astinet Reguler", bw: "100 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 23, opd: "Diskominfo", lokasi: "Ruang Sekretariat", produk: "WMS", bw: "30 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 24, opd: "Diskominfo", lokasi: "Bidang Infra", produk: "WMS", bw: "30 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 25, opd: "Sekwan DPRD", lokasi: "Ruang Sekretariat", produk: "WMS", bw: "30 Mbps", colK: "Belum Input", colL: "Proses PT1" },
+            { id: 26, opd: "Dinas Kearsipan dan Perpustakaan", lokasi: "Utama", produk: "Astinet Lite", bw: "100 Mbps", colK: "Belum Input", colL: "Proses PT1" }
+        ];
+
+        // Application State
+        const SHEET_ID = "1i8mVT7MPkX6VCqYZqa5U-CezKI7vMluABlYbv9An9ig";
+        const SHEET_GID = "1409782354";
+        const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
+        const SHEET_GVIZ_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${SHEET_GID}`;
+
+        let sitesData = JSON.parse(JSON.stringify(INITIAL_SITES));
+        let targetFinishDate = new Date("2026-12-31T23:59:59");
+        let concerns = [
+            "Kolom K (Status Order): 26 site masih Belum Input.",
+            "Kolom L (Status Lapangan): 26 site masih Proses PT1.",
+            "R. Wakil Gubernur disamakan Astinet & cek BW BKD 100 Mbps."
+        ];
+        let simStep = 0;
+
+        // Initialize Lucide icons & dashboard
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+            updateDashboard();
+            renderConcerns();
+            startCountdown();
+            // Auto-sync live from Google Spreadsheet on load & every 60 seconds
+            syncFromGoogleSheet(false);
+            setInterval(() => syncFromGoogleSheet(false), 60000);
+        });
+
+        // Parse CSV line safely (supports quoted fields with commas)
+        function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let current = "";
+            let inQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const nextChar = text[i + 1];
+
+                if (char === '"') {
+                    if (inQuotes && nextChar === '"') {
+                        current += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (char === "," && !inQuotes) {
+                    row.push(current.trim());
+                    current = "";
+                } else if ((char === "\n" || (char === "\r" && nextChar === "\n")) && !inQuotes) {
+                    if (char === "\r") i++;
+                    row.push(current.trim());
+                    rows.push(row);
+                    row = [];
+                    current = "";
+                } else if (char !== "\r") {
+                    current += char;
+                }
+            }
+            if (current.length > 0 || row.length > 0) {
+                row.push(current.trim());
+                rows.push(row);
+            }
+            return rows;
+        }
+
+        // Normalize text values from Kolom K & Kolom L in Google Sheet
+        function normalizeColK(raw) {
+            const val = (raw || "").toLowerCase().trim();
+            if (val.includes("complete") || val.includes("done") || val.includes("selesai")) return "Complete";
+            if (val.includes("progress") || val.includes("ogp") || val.includes("proses")) return "In Progress";
+            return "Belum Input";
+        }
+
+        function normalizeColL(raw) {
+            const val = (raw || "").toLowerCase().trim();
+            if (val.includes("done")) return "Done PT1";
+            if (val.includes("jt")) return "Proses JT";
+            return "Proses PT1";
+        }
+
+        function normalizeProduct(raw) {
+            const val = (raw || "").toLowerCase();
+            if (val.includes("reguler")) return "Astinet Reguler";
+            if (val.includes("lite")) return "Astinet Lite";
+            return "WMS";
+        }
+
+        function updateSyncBadge(state, message) {
+            const badge = document.getElementById("kl-header-badge");
+            const dot = document.getElementById("kl-header-dot");
+            const text = document.getElementById("kl-header-status-text");
+            if (!badge || !dot || !text) return;
+
+            text.textContent = message;
+            if (state === "ok") {
+                badge.className = "hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80";
+                dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500";
+            } else if (state === "loading") {
+                badge.className = "hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200/80";
+                dot.className = "w-1.5 h-1.5 rounded-full bg-blue-500 animate-ping";
+            } else {
+                badge.className = "hidden xl:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/80";
+                dot.className = "w-1.5 h-1.5 rounded-full bg-amber-500";
+            }
+        }
+
+        // Fetch live CSV from Google Spreadsheet (Columns K = index 10, L = index 11)
+        async function syncFromGoogleSheet(isManual = false) {
+            const syncIcon = document.getElementById("icon-sync-sheet");
+            if (syncIcon) syncIcon.classList.add("animate-spin");
+            if (isManual) updateSyncBadge("loading", "Menyinkronkan Google Sheet...");
+
+            try {
+                let csvText = "";
+                try {
+                    const res = await fetch(`${SHEET_GVIZ_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
+                    if (!res.ok) throw new Error("GViz endpoint failed");
+                    csvText = await res.text();
+                } catch (e) {
+                    const resFallback = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
+                    if (!resFallback.ok) throw new Error("Export CSV endpoint failed");
+                    csvText = await resFallback.text();
+                }
+
+                // Detect if Google returned an HTML login page instead of CSV (sheet not public)
+                if (!csvText || csvText.trim().startsWith("<!DOCTYPE") || csvText.trim().startsWith("<html")) {
+                    throw new Error("Sheet belum dipublikasikan / akses masih dibatasi");
+                }
+
+                const rows = parseCSV(csvText);
+                const parsedSites = [];
+                let lastOpd = "";
+
+                // Rows 3..28 (0-based index 2..27) contain the 26 sites; Column C (index 2) is Lokasi, D (3) Produk, E (4) BW, K (10) Status Order, L (11) Status Lapangan
+                for (let r = 2; r < rows.length; r++) {
+                    const cols = rows[r];
+                    if (!cols || cols.length < 12) continue;
+
+                    const colNo = (cols[0] || "").toUpperCase();
+                    if (colNo === "TOTAL") break;
+
+                    const rawOpd = (cols[1] || "").replace(/^\d+\s*/, "").trim();
+                    if (rawOpd) lastOpd = rawOpd;
+
+                    const lokasi = (cols[2] || "").trim();
+                    const rawProduk = (cols[3] || "").trim();
+                    const rawBw = (cols[4] || "").trim();
+                    const rawColK = cols[10] || "";
+                    const rawColL = cols[11] || "";
+
+                    // Skip non-data rows (like sub-notes without product/status)
+                    if (!lokasi || (!rawProduk && !rawColK && !rawColL)) continue;
+                    if (!rawProduk.toLowerCase().includes("astinet") && !rawProduk.toLowerCase().includes("wms")) continue;
+
+                    parsedSites.push({
+                        id: parsedSites.length + 1,
+                        opd: lastOpd || INITIAL_SITES[parsedSites.length]?.opd || "-",
+                        lokasi: lokasi,
+                        produk: normalizeProduct(rawProduk),
+                        bw: rawBw ? rawBw.replace(/mbps/i, " Mbps").replace(/\s+/g, " ").trim() : (INITIAL_SITES[parsedSites.length]?.bw || "-"),
+                        colK: normalizeColK(rawColK),
+                        colL: normalizeColL(rawColL)
+                    });
+                }
+
+                if (parsedSites.length > 0) {
+                    sitesData = parsedSites;
+                    updateDashboard();
+                    if (!document.getElementById("data-modal").classList.contains("hidden")) {
+                        renderTable();
+                    }
+                    const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+                    updateSyncBadge("ok", `Live Synced (${nowStr})`);
+                } else {
+                    throw new Error("Data 26 titik tidak terbaca dari CSV");
+                }
+            } catch (err) {
+                console.warn("Google Sheet Live Sync fallback:", err.message);
+                updateSyncBadge("warn", "Offline / Cek Akses Share Sheet");
+            } finally {
+                if (syncIcon) syncIcon.classList.remove("animate-spin");
+            }
+        }
+
+        // Core Dashboard Recalculation & UI Update
+        function updateDashboard() {
+            const total = sitesData.length;
+
+            // Kolom K counts (Status Order)
+            const kBelum = sitesData.filter(s => s.colK === "Belum Input").length;
+            const kProgress = sitesData.filter(s => s.colK === "In Progress").length;
+            const kComplete = sitesData.filter(s => s.colK === "Complete").length;
+            const kPct = total > 0 ? ((kComplete / total) * 100) : 0;
+
+            // Update 5 Kolom K KPI Cards
+            document.getElementById("kpi-k-total").textContent = total;
+            document.getElementById("kpi-k-belum").textContent = kBelum;
+            document.getElementById("kpi-k-progress").textContent = kProgress;
+            document.getElementById("kpi-k-complete").textContent = kComplete;
+            document.getElementById("kpi-k-achievement").textContent = `${kPct.toFixed(1)}%`;
+
+            // Kolom L counts (Status Lapangan: Done PT1, Proses PT1, Proses JT)
+            const lDonePt1 = sitesData.filter(s => s.colL === "Done PT1").length;
+            const lProsesPt1 = sitesData.filter(s => s.colL === "Proses PT1").length;
+            const lProsesJt = sitesData.filter(s => s.colL === "Proses JT").length;
+            const lPct = total > 0 ? ((lDonePt1 / total) * 100) : 0;
+
+            // Update 5 Kolom L KPI Cards
+            document.getElementById("kpi-l-total").textContent = total;
+            document.getElementById("kpi-l-done-pt1").textContent = lDonePt1;
+            document.getElementById("kpi-l-proses-pt1").textContent = lProsesPt1;
+            document.getElementById("kpi-l-proses-jt").textContent = lProsesJt;
+            document.getElementById("kpi-l-pct").textContent = `${lPct.toFixed(1)}%`;
+
+            // Overall DONE & OGP (synchronized with Kolom K Complete)
+            const doneCount = kComplete;
+            const ogpCount = total - doneCount;
+            const donePct = kPct;
+            const pctFormatted = `${donePct.toFixed(1)}%`;
+
+            // Update Main Project Metric
+            document.getElementById("total-target-count").textContent = total;
+            document.getElementById("main-progress-label").textContent = `PROGRESS: ${pctFormatted} (DONE)`;
+            document.getElementById("main-progress-bar").style.width = `${donePct}%`;
+
+            // Position runner icon safely within track bounds
+            const runnerEl = document.getElementById("main-runner-badge");
+            if (donePct <= 1) {
+                runnerEl.style.left = "12px";
+            } else if (donePct >= 97) {
+                runnerEl.style.left = "calc(100% - 62px)";
+            } else {
+                runnerEl.style.left = `${donePct}%`;
+            }
+
+            document.getElementById("main-done-text").textContent = doneCount;
+            document.getElementById("main-total-text").textContent = total;
+            document.getElementById("main-ogp-text").textContent = ogpCount;
+
+            // Update Donut Chart (r = 43 -> circumference = 2 * pi * 43 ≈ 270.18)
+            const circumference = 2 * Math.PI * 43;
+            const doneStroke = (donePct / 100) * circumference;
+            const donutArc = document.getElementById("donut-done-arc");
+            donutArc.setAttribute("stroke-dasharray", `${doneStroke.toFixed(2)} ${circumference.toFixed(2)}`);
+
+            document.getElementById("donut-center-pct").textContent = pctFormatted;
+            document.getElementById("legend-done-count").textContent = `(${doneCount})`;
+            document.getElementById("legend-ogp-count").textContent = `(${ogpCount})`;
+
+            // Update Connectivity Service Rows
+            updateServiceRow("Astinet Reguler", "reg");
+            updateServiceRow("Astinet Lite", "lite");
+            updateServiceRow("WMS", "wms");
+        }
+
+        function updateServiceRow(productName, prefix) {
+            const list = sitesData.filter(s => s.produk === productName);
+            const total = list.length;
+            const done = list.filter(s => s.colK === "Complete" || s.colL === "Done PT1").length;
+            const pt1 = total - done;
+            const pct = total > 0 ? (done / total) * 100 : 0;
+            const pt1Pct = total > 0 ? (pt1 / total) * 100 : 0;
+
+            document.getElementById(`svc-${prefix}-label`).textContent = `${pct.toFixed(1)}% (DONE)`;
+            document.getElementById(`svc-${prefix}-done-bar`).style.width = `${pct}%`;
+            document.getElementById(`svc-${prefix}-pt1-bar`).style.width = `${pt1Pct}%`;
+            document.getElementById(`svc-${prefix}-done`).textContent = done;
+            const totalEl = document.getElementById(`svc-${prefix}-total`);
+            if (totalEl) totalEl.textContent = total;
+        }
+
+        // Render Modal Table
+        function renderTable() {
+            const tbody = document.getElementById("sites-table-body");
+            const query = document.getElementById("search-site-input").value.toLowerCase().trim();
+            const svcFilter = document.getElementById("filter-service-select").value;
+            const colKFilter = document.getElementById("filter-colk-select").value;
+            const colLFilter = document.getElementById("filter-coll-select").value;
+
+            const filtered = sitesData.filter(site => {
+                const matchQuery =
+                    site.opd.toLowerCase().includes(query) ||
+                    site.lokasi.toLowerCase().includes(query) ||
+                    site.produk.toLowerCase().includes(query);
+                const matchSvc = svcFilter === "ALL" || site.produk === svcFilter;
+                const matchColK = colKFilter === "ALL" || site.colK === colKFilter;
+                const matchColL = colLFilter === "ALL" || site.colL === colLFilter;
+                return matchQuery && matchSvc && matchColK && matchColL;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-400 font-medium">
+                            Tidak ada titik site yang sesuai dengan filter pencarian.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(site => {
+                const colKBadge =
+                    site.colK === "Complete"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        : site.colK === "In Progress"
+                        ? "bg-purple-50 text-purple-700 border-purple-200"
+                        : "bg-sky-50 text-sky-700 border-sky-200";
+
+                const colLBadge =
+                    site.colL === "Done PT1"
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        : site.colL === "Proses JT"
+                        ? "bg-purple-50 text-purple-700 border-purple-200"
+                        : "bg-amber-50 text-amber-700 border-amber-200";
+
+                return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-2.5 px-4 text-center font-bold text-slate-500">${site.id}</td>
+                        <td class="py-2.5 px-4 font-bold text-slate-800">${site.opd}</td>
+                        <td class="py-2.5 px-4 text-slate-600">${site.lokasi}</td>
+                        <td class="py-2.5 px-4">
+                            <span class="font-semibold text-slate-800">${site.produk}</span>
+                            <span class="ml-1 text-[11px] text-slate-400">(${site.bw})</span>
+                        </td>
+                        <td class="py-2.5 px-4 bg-blue-50/20">
+                            <select onchange="updateSiteStatus(${site.id}, 'colK', this.value)" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${colKBadge} focus:outline-none cursor-pointer">
+                                <option value="Belum Input" ${site.colK === "Belum Input" ? "selected" : ""}>Belum Input</option>
+                                <option value="In Progress" ${site.colK === "In Progress" ? "selected" : ""}>In Progress</option>
+                                <option value="Complete" ${site.colK === "Complete" ? "selected" : ""}>Complete</option>
+                            </select>
+                        </td>
+                        <td class="py-2.5 px-4 bg-amber-50/20">
+                            <select onchange="updateSiteStatus(${site.id}, 'colL', this.value)" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${colLBadge} focus:outline-none cursor-pointer">
+                                <option value="Done PT1" ${site.colL === "Done PT1" ? "selected" : ""}>Done PT1</option>
+                                <option value="Proses PT1" ${site.colL === "Proses PT1" ? "selected" : ""}>Proses PT1</option>
+                                <option value="Proses JT" ${site.colL === "Proses JT" ? "selected" : ""}>Proses JT</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function updateSiteStatus(id, field, value) {
+            const target = sitesData.find(s => s.id === id);
+            if (target) {
+                target[field] = value;
+                if (field === "colK" && value === "Complete") {
+                    target.colL = "Done PT1";
+                } else if (field === "colL" && value === "Done PT1") {
+                    target.colK = "Complete";
+                }
+                renderTable();
+                updateDashboard();
+            }
+        }
+
+        function resetToSpreadsheetDefault() {
+            simStep = 0;
+            sitesData = JSON.parse(JSON.stringify(INITIAL_SITES));
+            renderTable();
+            updateDashboard();
+        }
+
+        // Quick 1-click simulation cycle for header button
+        function cycleSimulationPreset() {
+            simStep = (simStep + 1) % 3;
+            sitesData = JSON.parse(JSON.stringify(INITIAL_SITES));
+
+            if (simStep === 1) {
+                // Preset 1: Kolom K -> 10 Belum Input, 8 In Progress, 8 Complete | Kolom L -> 8 Done PT1, 14 Proses PT1, 4 Proses JT
+                const completeIds = [1, 5, 6, 12, 18, 2, 7, 19];
+                const inProgressIds = [3, 4, 8, 9, 10, 11, 20, 22];
+                const prosesJtIds = [3, 9, 20, 22];
+                sitesData.forEach(s => {
+                    if (completeIds.includes(s.id)) {
+                        s.colK = "Complete";
+                        s.colL = "Done PT1";
+                    } else if (inProgressIds.includes(s.id)) {
+                        s.colK = "In Progress";
+                        if (prosesJtIds.includes(s.id)) s.colL = "Proses JT";
+                    }
+                });
+            } else if (simStep === 2) {
+                // Preset 2: Kolom K -> 2 Belum Input, 6 In Progress, 18 Complete | Kolom L -> 18 Done PT1, 5 Proses PT1, 3 Proses JT
+                const completeIds = [1, 2, 5, 6, 7, 8, 10, 11, 12, 13, 14, 18, 19, 20, 21, 22, 23, 25];
+                const inProgressIds = [3, 4, 9, 15, 16, 17];
+                const prosesJtIds = [3, 9, 16];
+                sitesData.forEach(s => {
+                    if (completeIds.includes(s.id)) {
+                        s.colK = "Complete";
+                        s.colL = "Done PT1";
+                    } else if (inProgressIds.includes(s.id)) {
+                        s.colK = "In Progress";
+                        if (prosesJtIds.includes(s.id)) s.colL = "Proses JT";
+                    }
+                });
+            }
+
+            if (!document.getElementById("data-modal").classList.contains("hidden")) {
+                renderTable();
+            }
+            updateDashboard();
+        }
+
+        // Modal Controls: Data Modal
+        function openDataModal() {
+            renderTable();
+            document.getElementById("data-modal").classList.remove("hidden");
+        }
+
+        function closeDataModal() {
+            document.getElementById("data-modal").classList.add("hidden");
+        }
+
+        // Modal Controls: Target Date Modal
+        function openDateModal() {
+            const iso = new Date(targetFinishDate.getTime() - targetFinishDate.getTimezoneOffset() * 60000)
+                .toISOString()
+                .slice(0, 16);
+            document.getElementById("target-date-input").value = iso;
+            document.getElementById("date-modal").classList.remove("hidden");
+        }
+
+        function closeDateModal() {
+            document.getElementById("date-modal").classList.add("hidden");
+        }
+
+        function saveTargetDate() {
+            const val = document.getElementById("target-date-input").value;
+            if (val) {
+                targetFinishDate = new Date(val);
+                const months = ["JAN", "FEB", "MAR", "APR", "MEI", "JUN", "JUL", "AGU", "SEP", "OKT", "NOV", "DES"];
+                const d = targetFinishDate.getDate().toString().padStart(2, "0");
+                const m = months[targetFinishDate.getMonth()];
+                const y = targetFinishDate.getFullYear();
+                document.getElementById("target-date-label").textContent = `TARGET FINISH: ${d} ${m} ${y}`;
+            }
+            closeDateModal();
+        }
+
+        // Modal Controls: Concern Modal
+        function renderConcerns() {
+            const ol = document.getElementById("concern-list");
+            ol.innerHTML = concerns
+                .map((item, idx) => `<li>${idx + 1}. ${item}</li>`)
+                .join("");
+        }
+
+        function openConcernModal() {
+            document.getElementById("concern-textarea").value = concerns.join("\n");
+            document.getElementById("concern-modal").classList.remove("hidden");
+        }
+
+        function closeConcernModal() {
+            document.getElementById("concern-modal").classList.add("hidden");
+        }
+
+        function saveConcerns() {
+            const lines = document.getElementById("concern-textarea").value
+                .split("\n")
+                .map(line => line.trim())
+                .filter(Boolean);
+            concerns = lines.length > 0 ? lines : ["Belum ada catatan concern."];
+            renderConcerns();
+            closeConcernModal();
+        }
+
+        // Live Countdown Timer
+        function startCountdown() {
+            function tick() {
+                const now = new Date();
+                const diff = targetFinishDate - now;
+
+                if (diff <= 0) {
+                    document.getElementById("countdown-display").textContent = "00 Hari 00 Jam 00 Mnt 00 Detik";
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                const pad = n => String(n).padStart(2, "0");
+                document.getElementById("countdown-display").textContent =
+                    `${days} Hari ${pad(hours)} Jam ${pad(mins)} Mnt ${pad(secs)} Detik`;
+            }
+
+            tick();
+            setInterval(tick, 1000);
+        }
+    </script>
+</body>
+</html>
