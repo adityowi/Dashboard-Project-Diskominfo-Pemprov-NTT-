@@ -845,34 +845,47 @@
                 const rows = parseCSV(csvText);
                 const parsedSites = [];
                 let lastOpd = "";
+                let headerPassed = false;
 
-                // Rows 3..28 (0-based index 2..27) contain the 26 sites; Column C (index 2) is Lokasi, D (3) Produk, E (4) BW, K (10) Status Order, L (11) Status Lapangan
-                for (let r = 2; r < rows.length; r++) {
+                // Scan rows dynamically after header ("NO" / "NAMA OPD") until "TOTAL" row
+                for (let r = 0; r < rows.length; r++) {
                     const cols = rows[r];
                     if (!cols || cols.length < 12) continue;
 
-                    const colNo = (cols[0] || "").toUpperCase();
-                    if (colNo === "TOTAL") break;
+                    const colA = (cols[0] || "").trim().toUpperCase();
+                    const colB = (cols[1] || "").trim();
 
-                    const rawOpd = (cols[1] || "").replace(/^\d+\s*/, "").trim();
+                    // Detect header row first so sub-header row (Produk | BW) is skipped cleanly
+                    if (!headerPassed) {
+                        if (colA === "NO" || colB.toUpperCase().includes("NAMA OPD")) {
+                            headerPassed = true;
+                        }
+                        continue;
+                    }
+
+                    if (colA === "TOTAL" || colB.toUpperCase() === "TOTAL") break;
+
+                    const rawOpd = colB.replace(/^\d+\s*/, "").trim();
                     if (rawOpd) lastOpd = rawOpd;
 
                     const lokasi = (cols[2] || "").trim();
                     const rawProduk = (cols[3] || "").trim();
                     const rawBw = (cols[4] || "").trim();
-                    const rawColK = cols[10] || "";
-                    const rawColL = cols[11] || "";
+                    const rawColK = (cols[10] || "").trim();
+                    const rawColL = (cols[11] || "").trim();
 
-                    // Skip non-data rows (like sub-notes without product/status)
-                    if (!lokasi || (!rawProduk && !rawColK && !rawColL)) continue;
-                    if (!rawProduk.toLowerCase().includes("astinet") && !rawProduk.toLowerCase().includes("wms")) continue;
+                    // Skip sub-header ("Produk") or pure note rows that have neither product nor Kolom K/L status
+                    if (rawProduk.toLowerCase() === "produk") continue;
+                    if (!lokasi && !rawProduk) continue;
+                    if (!rawProduk && !rawColK && !rawColL) continue;
 
+                    const fallbackSite = INITIAL_SITES[parsedSites.length] || {};
                     parsedSites.push({
                         id: parsedSites.length + 1,
-                        opd: lastOpd || INITIAL_SITES[parsedSites.length]?.opd || "-",
-                        lokasi: lokasi,
-                        produk: normalizeProduct(rawProduk),
-                        bw: rawBw ? rawBw.replace(/mbps/i, " Mbps").replace(/\s+/g, " ").trim() : (INITIAL_SITES[parsedSites.length]?.bw || "-"),
+                        opd: lastOpd || fallbackSite.opd || "-",
+                        lokasi: lokasi || fallbackSite.lokasi || "-",
+                        produk: rawProduk ? normalizeProduct(rawProduk) : (fallbackSite.produk || "WMS"),
+                        bw: rawBw ? rawBw.replace(/mbps/i, " Mbps").replace(/\s+/g, " ").trim() : (fallbackSite.bw || "-"),
                         colK: normalizeColK(rawColK),
                         colL: normalizeColL(rawColL)
                     });
@@ -885,7 +898,7 @@
                         renderTable();
                     }
                     const nowStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-                    updateSyncBadge("ok", `Live Synced (${nowStr})`);
+                    updateSyncBadge("ok", `Live Synced • ${parsedSites.length} Site (${nowStr})`);
                 } else {
                     throw new Error("Data 26 titik tidak terbaca dari CSV");
                 }
